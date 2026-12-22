@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import {
   ArrowRight,
@@ -50,6 +50,78 @@ export function DashboardPage() {
   const navigate = useNavigate()
   const { user } = useAuth()
   const [homeSearch, setHomeSearch] = useState('')
+  const [activeHeroIndex, setActiveHeroIndex] = useState(0)
+  const [isHeroPaused, setIsHeroPaused] = useState(false)
+  const heroCarouselRef = useRef(null)
+
+  const heroCards = [
+    {
+      id: 'hero-learning',
+      badge: 'Trigenics® Distance Learning',
+      title: 'Learn. Certify. Transform Performance.',
+      description:
+        'Advance your knowledge through professional Trigenics distance learning.',
+      cta: 'Explore Courses',
+      to: '/learning',
+      bgClass: 'bg-[#102D52]/45',
+      showAnatomy: true,
+    },
+    {
+      id: 'hero-upgrade',
+      badge: 'RTP® Designation',
+      title: 'Upgrade to In-Person Clinical Mastery.',
+      description:
+        'Join upcoming October & November 2026 seminars in Kansas City at a candidate discount.',
+      cta: 'View Upgrade',
+      to: '/certifications/upgrade',
+      bgClass: 'bg-[#0F4C45]/55',
+      showAnatomy: true,
+    },
+    {
+      id: 'hero-store',
+      badge: 'Trigenics® Store',
+      title: 'Clinical Tools, Manuals & Seminars.',
+      description:
+        'Shop MultiProbe attachments, patient relief aids, RTP® manuals, and registrations.',
+      cta: 'Visit Store',
+      to: '/store',
+      bgClass: 'bg-[#1E3A8A]/55',
+      showAnatomy: false,
+    },
+  ]
+
+  const handleHeroScroll = () => {
+    const el = heroCarouselRef.current
+    if (!el) return
+    const cardWidth = el.firstElementChild?.clientWidth || 300
+    const idx = Math.round(el.scrollLeft / (cardWidth + 12))
+    setActiveHeroIndex(Math.min(heroCards.length - 1, Math.max(0, idx)))
+  }
+
+  const scrollToHero = (idx) => {
+    const el = heroCarouselRef.current
+    if (!el) return
+    const cardWidth = el.firstElementChild?.clientWidth || 300
+    el.scrollTo({ left: idx * (cardWidth + 12), behavior: 'smooth' })
+    setActiveHeroIndex(idx)
+  }
+
+  useEffect(() => {
+    if (isHeroPaused) return undefined
+    const timer = setInterval(() => {
+      setActiveHeroIndex((prev) => {
+        const next = (prev + 1) % heroCards.length
+        const el = heroCarouselRef.current
+        if (el) {
+          const cardWidth = el.firstElementChild?.clientWidth || 300
+          el.scrollTo({ left: next * (cardWidth + 12), behavior: 'smooth' })
+        }
+        return next
+      })
+    }, 3000)
+
+    return () => clearInterval(timer)
+  }, [heroCards.length, isHeroPaused])
 
   const displayName = user?.profile?.fullName || user?.fullName || 'Alex Morgan'
   const firstName = getFirstName(displayName)
@@ -144,39 +216,77 @@ export function DashboardPage() {
             Good morning, {firstName}.
           </h1>
 
-          {/* Hero Card inside Upper Gradient Layer */}
-          <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-[#102D52]/45 p-4 backdrop-blur-xs shadow-card">
-            <img
-              src={heroAnatomyImg}
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 -right-8 h-full w-[68%] object-cover object-[center_14%] opacity-70 mix-blend-screen [mask-image:linear-gradient(to_left,black_40%,transparent_100%)]"
-            />
-
-            <div className="relative z-10 flex flex-col gap-3 max-w-[78%]">
-              <div className="space-y-1.5">
-                <span className="inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold tracking-wide backdrop-blur-xs">
-                  Trigenics® Distance Learning
-                </span>
-                <h2 className="text-lg font-extrabold leading-tight tracking-tight text-white">
-                  Learn. Certify. Transform Performance.
-                </h2>
-                <p className="text-xs leading-relaxed text-white/90">
-                  Advance your knowledge through professional Trigenics distance
-                  learning.
-                </p>
-              </div>
-
-              <div>
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  rightIcon={<ArrowRight className="h-4 w-4" />}
-                  onClick={() => navigate('/learning')}
+          {/* Swipable Hero Cards Carousel */}
+          <div
+            className="space-y-2.5"
+            onMouseEnter={() => setIsHeroPaused(true)}
+            onMouseLeave={() => setIsHeroPaused(false)}
+            onTouchStart={() => setIsHeroPaused(true)}
+            onTouchEnd={() => setIsHeroPaused(false)}
+          >
+            <div
+              ref={heroCarouselRef}
+              onScroll={handleHeroScroll}
+              className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 snap-x snap-mandatory"
+            >
+              {heroCards.map((card) => (
+                <div
+                  key={card.id}
+                  className={`relative w-[88%] shrink-0 snap-center overflow-hidden rounded-3xl border border-white/20 p-4 backdrop-blur-xs shadow-card ${card.bgClass}`}
                 >
-                  Explore Courses
-                </Button>
-              </div>
+                  {card.showAnatomy && (
+                    <img
+                      src={heroAnatomyImg}
+                      alt=""
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 -right-8 h-full w-[68%] object-cover object-[center_14%] opacity-70 mix-blend-screen [mask-image:linear-gradient(to_left,black_40%,transparent_100%)]"
+                    />
+                  )}
+
+                  <div className="relative z-10 flex flex-col gap-3 max-w-[82%]">
+                    <div className="space-y-1.5">
+                      <span className="inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold tracking-wide backdrop-blur-xs">
+                        {card.badge}
+                      </span>
+                      <h2 className="text-lg font-extrabold leading-tight tracking-tight text-white">
+                        {card.title}
+                      </h2>
+                      <p className="text-xs leading-relaxed text-white/90 line-clamp-2">
+                        {card.description}
+                      </p>
+                    </div>
+
+                    <div>
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        rightIcon={<ArrowRight className="h-4 w-4" />}
+                        onClick={() => navigate(card.to)}
+                      >
+                        {card.cta}
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Carousel Dots */}
+            <div className="flex items-center justify-center gap-1.5">
+              {heroCards.map((card, idx) => (
+                <button
+                  key={card.id}
+                  type="button"
+                  aria-label={`Show hero card ${idx + 1}`}
+                  onClick={() => scrollToHero(idx)}
+                  className={cn(
+                    'h-1.5 rounded-full transition-all cursor-pointer',
+                    activeHeroIndex === idx
+                      ? 'w-5 bg-white'
+                      : 'w-1.5 bg-white/40 hover:bg-white/70',
+                  )}
+                />
+              ))}
             </div>
           </div>
         </div>

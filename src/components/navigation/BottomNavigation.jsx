@@ -17,7 +17,7 @@ export function BottomNavigation({ className }) {
   return (
     <div
       className={cn(
-        'sticky bottom-3 mt-auto z-40 px-3 pb-[env(safe-area-inset-bottom)] pointer-events-none',
+        'fixed inset-x-0 bottom-3 z-40 px-3 pb-[env(safe-area-inset-bottom)] pointer-events-none',
         className,
       )}
     >

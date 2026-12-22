@@ -7,7 +7,7 @@ import { BottomNavigation } from '../navigation/BottomNavigation'
 export function AppLayout() {
   return (
     <div className="min-h-full bg-app-bg text-main flex flex-1 flex-col">
-      <div className="flex-1 pb-4">
+      <div className="flex-1 pb-24">
         <Outlet />
       </div>
       <BottomNavigation />

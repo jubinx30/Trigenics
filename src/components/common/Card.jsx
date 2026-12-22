@@ -8,8 +8,8 @@ const PADDING_CLASSES = {
 }
 
 const VARIANT_CLASSES = {
-  default: 'bg-white border border-[#EDF2F7] shadow-card',
-  tinted: 'bg-light-blue/70 border border-[#D4E9FA]',
+  default: 'bg-[#F8FBFF]/95 backdrop-blur-xs border border-[#CFE3F7] shadow-card',
+  tinted: 'bg-light-blue/85 border border-[#BBDDF8]',
   gradient: 'bg-gradient-brand text-white border border-transparent shadow-card',
 }
 

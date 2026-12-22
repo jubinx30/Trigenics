@@ -38,9 +38,9 @@ export function SearchBar({
         onChange={onChange}
         placeholder={placeholder}
         className={cn(
-          'h-11 w-full rounded-xl bg-surface-muted pl-10 pr-9 text-sm text-main',
-          'placeholder:text-secondary border border-transparent',
-          'transition-all duration-150 focus:bg-white focus:border-primary/40 focus:outline-none focus:ring-2 focus:ring-primary/15',
+          'h-11 w-full rounded-full bg-white pl-10 pr-9 text-sm text-main shadow-xs',
+          'placeholder:text-secondary border border-[#CFE3F7]',
+          'transition-all duration-150 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20',
           '[&::-webkit-search-cancel-button]:appearance-none',
         )}
         {...props}

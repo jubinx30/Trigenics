@@ -41,6 +41,10 @@
   }
 }
 
+.bg-app-bg {
+  background: var(--gradient-app-bg);
+}
+
 .bg-gradient-brand {
   background: var(--gradient-brand);
 }

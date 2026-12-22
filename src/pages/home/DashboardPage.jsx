@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import heroAnatomyImg from '../../assets/hero-anatomy.jpg'
+import trigenicsLogo from '../../assets/trigenics-logo.png'
 import { Badge } from '../../components/common/Badge'
 import { Button } from '../../components/common/Button'
 import { Card } from '../../components/common/Card'
@@ -100,94 +101,64 @@ export function DashboardPage() {
       {/* Top Gradient Backdrop Layer (sticks behind the sliding sheet) */}
       <header className="sticky top-0 z-10 bg-gradient-brand px-4 pt-4 pb-10 text-white">
         <div className="flex items-center justify-between gap-3">
-          <button
-            type="button"
-            aria-label="Open profile"
-            onClick={() => navigate('/profile')}
-            className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white/20 text-xs font-bold text-white ring-2 ring-white/40 transition-transform hover:scale-105 cursor-pointer"
-          >
-            {avatarUrl ? (
-              <img
-                src={avatarUrl}
-                alt={displayName}
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              initials
-            )}
-          </button>
-
-          <div className="text-center min-w-0">
-            <p className="text-[10px] font-bold tracking-widest text-white/75 uppercase">
-              TRIGENICS<sup className="text-[8px]">®</sup>
-            </p>
-            <p className="truncate text-xs font-semibold text-white">
-              Academy Portal
-            </p>
+          <div className="flex items-center rounded-full bg-white/95 px-3 py-1 shadow-xs">
+            <img
+              src={trigenicsLogo}
+              alt="Trigenics® Myoneural Medicine"
+              className="h-7 w-auto object-contain"
+            />
           </div>
 
-          <button
-            type="button"
-            aria-label="Notifications"
-            onClick={() => navigate('/community/announcements')}
-            className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25 cursor-pointer"
-          >
-            <Bell className="h-5 w-5" />
-            <span className="absolute top-2.5 right-2.5 h-2 w-2 rounded-full bg-[#FCD34D] ring-2 ring-navy" />
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              aria-label="Notifications"
+              onClick={() => navigate('/community/announcements')}
+              className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25 cursor-pointer"
+            >
+              <Bell className="h-5 w-5" />
+              <span className="absolute top-2.5 right-2.5 h-2 w-2 rounded-full bg-[#FCD34D] ring-2 ring-navy" />
+            </button>
+
+            <button
+              type="button"
+              aria-label="Open profile"
+              onClick={() => navigate('/profile')}
+              className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white/20 text-xs font-bold text-white ring-2 ring-white/40 transition-transform hover:scale-105 cursor-pointer"
+            >
+              {avatarUrl ? (
+                <img
+                  src={avatarUrl}
+                  alt={displayName}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                initials
+              )}
+            </button>
+          </div>
         </div>
 
-        <div className="mt-4 space-y-3">
+        <div className="mt-4 space-y-3.5">
           <h1 className="text-xl font-extrabold tracking-tight text-white">
             Good morning, {firstName}.
           </h1>
 
-          <form onSubmit={handleHomeSearch} className="relative">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-secondary" />
-            <input
-              id="home-quick-search"
-              name="homeSearch"
-              type="search"
-              value={homeSearch}
-              onChange={(e) => setHomeSearch(e.target.value)}
-              placeholder="Search courses, materials, or store..."
-              className="h-11 w-full rounded-full bg-white pl-10 pr-4 text-sm text-main placeholder:text-secondary shadow-card focus:outline-none focus:ring-2 focus:ring-white/40"
-            />
-          </form>
-        </div>
-      </header>
-
-      {/* Sliding Foreground Sheet Layer */}
-      <motion.main
-        initial={{ y: 18, opacity: 0.92 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.3, ease: 'easeOut' }}
-        className="relative z-20 -mt-5 mx-auto w-full space-y-6 rounded-t-[28px] bg-app-bg px-4 pt-3 pb-4 shadow-[0_-8px_24px_rgba(23,63,112,0.12)]"
-      >
-        {/* Subtle sheet handle */}
-        <div className="mx-auto h-1 w-10 rounded-full bg-[#CBD5E1]" />
-
-        {/* Hero Section */}
-        <section>
-          <Card
-            variant="gradient"
-            padding="md"
-            className="relative overflow-hidden rounded-3xl"
-          >
-            {/* Seamlessly blended anatomical wireframe backdrop */}
+          {/* Hero Card inside Upper Gradient Layer */}
+          <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-[#102D52]/45 p-4 backdrop-blur-xs shadow-card">
             <img
               src={heroAnatomyImg}
               alt=""
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 -right-8 h-full w-[68%] object-cover object-[center_14%] opacity-65 mix-blend-screen [mask-image:linear-gradient(to_left,black_40%,transparent_100%)]"
+              className="pointer-events-none absolute inset-y-0 -right-8 h-full w-[68%] object-cover object-[center_14%] opacity-70 mix-blend-screen [mask-image:linear-gradient(to_left,black_40%,transparent_100%)]"
             />
 
-            <div className="relative z-10 flex flex-col gap-3.5 max-w-[78%]">
+            <div className="relative z-10 flex flex-col gap-3 max-w-[78%]">
               <div className="space-y-1.5">
                 <span className="inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold tracking-wide backdrop-blur-xs">
                   Trigenics® Distance Learning
                 </span>
-                <h2 className="text-xl font-extrabold leading-tight tracking-tight">
+                <h2 className="text-lg font-extrabold leading-tight tracking-tight text-white">
                   Learn. Certify. Transform Performance.
                 </h2>
                 <p className="text-xs leading-relaxed text-white/90">
@@ -207,8 +178,33 @@ export function DashboardPage() {
                 </Button>
               </div>
             </div>
-          </Card>
-        </section>
+          </div>
+        </div>
+      </header>
+
+      {/* Sliding Foreground Sheet Layer */}
+      <motion.main
+        initial={{ y: 18, opacity: 0.92 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.3, ease: 'easeOut' }}
+        className="relative z-20 -mt-5 mx-auto w-full space-y-6 rounded-t-[28px] bg-app-bg px-4 pt-3 pb-4 shadow-[0_-8px_24px_rgba(23,63,112,0.12)]"
+      >
+        {/* Subtle sheet handle */}
+        <div className="mx-auto h-1 w-10 rounded-full bg-[#CBD5E1]" />
+
+        {/* Search Bar inside Swipable Layer */}
+        <form onSubmit={handleHomeSearch} className="relative">
+          <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-secondary" />
+          <input
+            id="home-quick-search"
+            name="homeSearch"
+            type="search"
+            value={homeSearch}
+            onChange={(e) => setHomeSearch(e.target.value)}
+            placeholder="Search courses, materials, or store..."
+            className="h-11 w-full rounded-full border border-[#CFE3F7] bg-white pl-10 pr-4 text-sm text-main placeholder:text-secondary shadow-xs focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+          />
+        </form>
 
         {/* My Learning Journey */}
         <section className="space-y-3">

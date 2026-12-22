@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Heart, ShoppingCart, SlidersHorizontal } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
+import { Card } from '../../components/common/Card'
 import { SearchBar } from '../../components/common/SearchBar'
 import { PageHeader } from '../../components/layout/PageHeader'
 import { SectionHeader } from '../../components/layout/SectionHeader'
@@ -143,30 +144,24 @@ export function StoreHomePage() {
           }
         />
 
-        {/* Minimalist 2-Column Product Grid */}
+        {/* 2-Column Product Cards Grid */}
         <div className="grid grid-cols-2 gap-3.5">
           {filteredProducts.map((product) => {
             const isFav = favorites.has(product.id)
             return (
-              <div
+              <Card
                 key={product.id}
-                role="button"
-                tabIndex={0}
+                hoverable
+                padding="none"
                 onClick={() => navigate(`/store/products/${product.id}`)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault()
-                    navigate(`/store/products/${product.id}`)
-                  }
-                }}
-                className="group flex flex-col gap-2 text-left cursor-pointer"
+                className="group flex flex-col overflow-hidden"
               >
-                <div className="relative overflow-hidden rounded-2xl">
+                <div className="relative overflow-hidden">
                   <ProductVisual
                     image={product.image}
                     alt={product.name}
                     type={product.visualType}
-                    className="h-36 w-full transition-transform duration-200 group-hover:scale-[1.02]"
+                    className="h-32 w-full rounded-none border-0 transition-transform duration-200 group-hover:scale-[1.02]"
                   />
 
                   {typeof product.originalPrice === 'number' && (
@@ -195,20 +190,23 @@ export function StoreHomePage() {
                   </button>
                 </div>
 
-                <div className="space-y-0.5 px-0.5">
-                  <p className="text-[11px] font-medium text-secondary">
-                    {product.categoryTitle}
-                  </p>
-                  <h2 className="text-xs font-bold leading-snug text-main line-clamp-2">
-                    {product.name}
-                  </h2>
-                  <div className="flex items-baseline gap-1.5 pt-0.5">
+                <div className="flex flex-1 flex-col justify-between gap-1 p-3">
+                  <div className="space-y-0.5">
+                    <p className="text-[11px] font-medium text-secondary">
+                      {product.categoryTitle}
+                    </p>
+                    <h2 className="text-xs font-bold leading-snug text-main line-clamp-2">
+                      {product.name}
+                    </h2>
+                  </div>
+
+                  <div className="flex items-baseline gap-1.5 pt-1">
                     <span className="text-xs font-extrabold text-navy tabular-nums">
                       {typeof product.price === 'number'
                         ? `$${product.price.toLocaleString(undefined, {
-                            minimumFractionDigits: 2,
-                            maximumFractionDigits: 2,
-                          })}`
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        })}`
                         : 'Inquire'}
                     </span>
                     {typeof product.originalPrice === 'number' && (
@@ -221,7 +219,7 @@ export function StoreHomePage() {
                     )}
                   </div>
                 </div>
-              </div>
+              </Card>
             )
           })}
         </div>

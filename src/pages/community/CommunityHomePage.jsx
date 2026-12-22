@@ -63,54 +63,56 @@ export function CommunityHomePage() {
       />
 
       <main className="mx-auto w-full space-y-6 px-4 py-4">
-        {/* Network Pulse Stats */}
-        <section className="grid grid-cols-3 gap-2.5">
-          <Card
-            hoverable
-            padding="sm"
-            onClick={() => navigate('/community/centers')}
-            className="flex flex-col items-center text-center gap-1"
-          >
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-light-blue text-primary">
-              <Award className="h-4 w-4" />
-            </div>
-            <p className="text-base font-extrabold text-navy">
-              {DEMO_PRACTITIONERS.length}
-            </p>
-            <p className="text-[10px] font-semibold text-secondary leading-tight">
-              Sample Centers
-            </p>
-          </Card>
+        {/* Centers of Excellence Practitioner Spotlight */}
+        <section className="space-y-3">
+          <SectionHeader
+            title="Centers of Excellence"
+            subtitle="Sample certified practitioners"
+            actionLabel="View Directory"
+            onAction={() => navigate('/community/centers')}
+          />
 
-          <Card
-            hoverable
-            padding="sm"
-            onClick={() => navigate('/community/locator')}
-            className="flex flex-col items-center text-center gap-1"
-          >
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E6F8F7] text-[#148F8C]">
-              <Globe className="h-4 w-4" />
-            </div>
-            <p className="text-base font-extrabold text-navy">4</p>
-            <p className="text-[10px] font-semibold text-secondary leading-tight">
-              Global Regions
-            </p>
-          </Card>
+          <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 pb-1 scroll-px-4 snap-x snap-mandatory">
+            {DEMO_PRACTITIONERS.map((prac, idx) => (
+              <Card
+                key={prac.id}
+                hoverable
+                padding="sm"
+                onClick={() => navigate(`/community/practitioners/${prac.id}`)}
+                className={
+                  idx === 0
+                    ? 'ml-1 w-[186px] shrink-0 snap-start flex flex-col justify-between gap-3'
+                    : 'w-[186px] shrink-0 snap-start flex flex-col justify-between gap-3'
+                }
+              >
+                <div className="flex items-center gap-2.5">
+                  <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-navy text-xs font-bold text-white">
+                    {prac.initials}
+                    <span className="absolute -right-0.5 -bottom-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-teal text-white ring-2 ring-white">
+                      <ShieldCheck className="h-2.5 w-2.5" />
+                    </span>
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="truncate text-xs font-bold text-main">
+                      {prac.name}
+                    </h3>
+                    <p className="truncate text-[10px] text-secondary">
+                      {prac.city}, {prac.country}
+                    </p>
+                  </div>
+                </div>
 
-          <Card
-            hoverable
-            padding="sm"
-            onClick={() => navigate('/community/announcements')}
-            className="flex flex-col items-center text-center gap-1"
-          >
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-light-blue text-navy">
-              <Megaphone className="h-4 w-4" />
-            </div>
-            <p className="text-base font-extrabold text-navy">{unreadCount}</p>
-            <p className="text-[10px] font-semibold text-secondary leading-tight">
-              Unread News
-            </p>
-          </Card>
+                <p className="text-[11px] leading-snug text-secondary line-clamp-2">
+                  {prac.centerName}
+                </p>
+
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary">
+                  View Profile
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </span>
+              </Card>
+            ))}
+          </div>
         </section>
 
         {/* Interactive Find a Trigenist Map Preview Card */}
@@ -177,52 +179,54 @@ export function CommunityHomePage() {
           </Card>
         </section>
 
-        {/* Centers of Excellence Practitioner Spotlight */}
-        <section className="space-y-3">
-          <SectionHeader
-            title="Centers of Excellence"
-            subtitle="Sample certified practitioners"
-            actionLabel="View Directory"
-            onAction={() => navigate('/community/centers')}
-          />
+        {/* Network Pulse Stats */}
+        <section className="grid grid-cols-3 gap-2.5">
+          <Card
+            hoverable
+            padding="sm"
+            onClick={() => navigate('/community/centers')}
+            className="flex flex-col items-center text-center gap-1"
+          >
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-light-blue text-primary">
+              <Award className="h-4 w-4" />
+            </div>
+            <p className="text-base font-extrabold text-navy">
+              {DEMO_PRACTITIONERS.length}
+            </p>
+            <p className="text-[10px] font-semibold text-secondary leading-tight">
+              Sample Centers
+            </p>
+          </Card>
 
-          <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 pb-1 snap-x snap-mandatory">
-            {DEMO_PRACTITIONERS.map((prac) => (
-              <Card
-                key={prac.id}
-                hoverable
-                padding="sm"
-                onClick={() => navigate(`/community/practitioners/${prac.id}`)}
-                className="w-[186px] shrink-0 snap-start flex flex-col justify-between gap-3"
-              >
-                <div className="flex items-center gap-2.5">
-                  <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-navy text-xs font-bold text-white">
-                    {prac.initials}
-                    <span className="absolute -right-0.5 -bottom-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-teal text-white ring-2 ring-white">
-                      <ShieldCheck className="h-2.5 w-2.5" />
-                    </span>
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="truncate text-xs font-bold text-main">
-                      {prac.name}
-                    </h3>
-                    <p className="truncate text-[10px] text-secondary">
-                      {prac.city}, {prac.country}
-                    </p>
-                  </div>
-                </div>
+          <Card
+            hoverable
+            padding="sm"
+            onClick={() => navigate('/community/locator')}
+            className="flex flex-col items-center text-center gap-1"
+          >
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E6F8F7] text-[#148F8C]">
+              <Globe className="h-4 w-4" />
+            </div>
+            <p className="text-base font-extrabold text-navy">4</p>
+            <p className="text-[10px] font-semibold text-secondary leading-tight">
+              Global Regions
+            </p>
+          </Card>
 
-                <p className="text-[11px] leading-snug text-secondary line-clamp-2">
-                  {prac.centerName}
-                </p>
-
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary">
-                  View Profile
-                  <ChevronRight className="h-3.5 w-3.5" />
-                </span>
-              </Card>
-            ))}
-          </div>
+          <Card
+            hoverable
+            padding="sm"
+            onClick={() => navigate('/community/announcements')}
+            className="flex flex-col items-center text-center gap-1"
+          >
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-light-blue text-navy">
+              <Megaphone className="h-4 w-4" />
+            </div>
+            <p className="text-base font-extrabold text-navy">{unreadCount}</p>
+            <p className="text-[10px] font-semibold text-secondary leading-tight">
+              Unread News
+            </p>
+          </Card>
         </section>
 
         {/* Trigenics Academy Announcements Feed Preview */}

@@ -1,0 +1,83 @@
+export const previewCourses = [
+  {
+    id: 'course-shoulder',
+    title: 'Trigenics® Shoulder & Rotator Cuff Mastery',
+    category: 'Certification',
+    level: 'Advanced',
+    duration: '6h 30m',
+    modulesCount: 12,
+    progress: 68,
+    instructor: 'Dr. Allan Oolo Austin',
+    tag: 'New Course',
+    accent: 'from-[#173F70] to-[#258BC9]',
+  },
+  {
+    id: 'course-rtp',
+    title: 'RTP® Neurological Assessment Protocol',
+    category: 'Distance Learning',
+    level: 'Intermediate',
+    duration: '4h 15m',
+    modulesCount: 8,
+    progress: 35,
+    instructor: 'Dr. Sarah Johnson',
+    tag: 'CEU Credits',
+    accent: 'from-[#258BC9] to-[#20B9B5]',
+  },
+]
+
+export const previewProducts = [
+  {
+    id: 'prod-exercise-ball',
+    name: 'Trigenics Exercise Ball',
+    subtitle: 'Professional neuro-stabilization tool',
+    price: 49.0,
+    inStock: true,
+    category: 'Patients',
+    rating: 4.9,
+  },
+  {
+    id: 'prod-resistance-bands',
+    name: 'Resistance Band Set',
+    subtitle: 'Calibrated progressive tension kit',
+    price: 35.0,
+    inStock: true,
+    category: 'Practitioners',
+    rating: 4.8,
+  },
+]
+
+export const previewPractitioners = [
+  {
+    id: 'prac-sarah',
+    name: 'Dr. Sarah Johnson',
+    credentials: 'Certified Trigenics Practitioner',
+    location: 'New York, USA',
+    region: 'USA',
+    specialty: 'Sports Neurology & Shoulder Rehab',
+    isFavorite: true,
+    verified: true,
+    initials: 'SJ',
+  },
+  {
+    id: 'prac-michael',
+    name: 'Dr. Michael Chen',
+    credentials: 'Certified Trigenics Practitioner',
+    location: 'London, UK',
+    region: 'Europe',
+    specialty: 'Olympic Track & Biomechanics',
+    isFavorite: false,
+    verified: true,
+    initials: 'MC',
+  },
+  {
+    id: 'prac-emily',
+    name: 'Dr. Emily Davis',
+    credentials: 'Certified Trigenics Practitioner',
+    location: 'Sydney, Australia',
+    region: 'Other',
+    specialty: 'Neuromuscular Spine Care',
+    isFavorite: false,
+    verified: true,
+    initials: 'ED',
+  },
+]

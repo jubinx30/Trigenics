@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@theme {
+  --color-primary: #258BC9;
+  --color-primary-hover: #1E76AD;
+  --color-navy: #173F70;
+  --color-navy-dark: #102D52;
+  --color-teal: #20B9B5;
+  --color-light-blue: #EAF4FC;
+  --color-app-bg: #F6F9FC;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #EEF3F8;
+  --color-main: #172B4D;
+  --color-secondary: #718096;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FFFFFF;
+    color: var(--color-text-main);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    width: 100%;
+    min-height: 100svh;
+    background-color: #FFFFFF;
+    color: var(--color-text-main);
+  }
+
+  #root {
+    width: 100%;
+    min-height: 100svh;
+  }
+}
+
+.bg-gradient-brand {
+  background: var(--gradient-brand);
+}
+
+.bg-gradient-primary {
+  background: var(--gradient-primary);
+}
+
+.bg-gradient-navy {
+  background: var(--gradient-navy);
+}
+
+.bg-gradient-soft {
+  background: var(--gradient-soft);
+}
+
+.shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+.shadow-card-hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.shadow-nav {
+  box-shadow: var(--shadow-nav);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

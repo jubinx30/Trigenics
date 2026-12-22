@@ -1,0 +1,85 @@
+export const currentLearningJourney = {
+  id: 'shoulder',
+  title: 'Distance Learning Shoulder Course',
+  moduleLabel: 'Self-paced · Distance Learning Program',
+  progress: 68,
+  status: 'In Progress',
+  estimatedRemaining: 'Study at your own pace',
+}
+
+export const featuredCourses = [
+  {
+    id: 'upper-extremities',
+    title: 'RTP® Distance Learning Upper Extremities Course',
+    category: 'Distance Learning',
+    level: 'RTP®',
+    duration: 'Self-paced',
+    modulesCount: 4,
+    progress: 40,
+    instructor: 'Trigenics® Academy',
+    accent: 'from-[#173F70] to-[#258BC9]',
+  },
+  {
+    id: 'lower-extremities',
+    title: 'RTP® Distance Learning Lower Extremities Course/Seminar',
+    category: 'Distance Learning',
+    level: 'RTP®',
+    duration: 'Self-paced',
+    modulesCount: 4,
+    instructor: 'Trigenics® Academy',
+    accent: 'from-[#258BC9] to-[#20B9B5]',
+  },
+  {
+    id: 'mid-body-spine',
+    title: 'RTP® Distance Learning Mid-Body and Spine Course',
+    category: 'Distance Learning',
+    level: 'RTP®',
+    duration: 'Self-paced',
+    modulesCount: 4,
+    instructor: 'Trigenics® Academy',
+    accent: 'from-[#173F70] to-[#1E76AD]',
+  },
+  {
+    id: 'shoulder',
+    title: 'Distance Learning Shoulder Course',
+    category: 'Distance Learning',
+    level: 'Specialty',
+    duration: 'Self-paced',
+    modulesCount: 4,
+    progress: 68,
+    instructor: 'Trigenics® Academy',
+    accent: 'from-[#1E76AD] to-[#20B9B5]',
+  },
+  {
+    id: 'knee',
+    title: 'Distance Learning Knee Course',
+    category: 'Distance Learning',
+    level: 'Specialty',
+    duration: 'Self-paced',
+    modulesCount: 4,
+    instructor: 'Trigenics® Academy',
+    accent: 'from-[#173F70] to-[#20B9B5]',
+  },
+]
+
+export const recentAnnouncements = [
+  {
+    id: 'ann-1',
+    title: 'New Course Available: Shoulder',
+    date: 'Apr 22, 2025',
+    category: 'Courses',
+    badge: 'New',
+  },
+  {
+    id: 'ann-2',
+    title: 'RTP® Certification Update',
+    date: 'Apr 15, 2025',
+    category: 'Certification',
+  },
+  {
+    id: 'ann-3',
+    title: 'Upcoming Live Webinar: Sports Neurology',
+    date: 'Apr 10, 2025',
+    category: 'Events',
+  },
+]

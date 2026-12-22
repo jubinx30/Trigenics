@@ -1,4 +1,17 @@
+import kneeImg from '../../assets/knee-card.jpg'
+import lowerExtremitiesImg from '../../assets/lower-extremities-card.jpg'
+import midBodySpineImg from '../../assets/mid-body-spine-card.jpg'
+import shoulderImg from '../../assets/shoulder-card.jpg'
+import upperExtremitiesImg from '../../assets/upper-extremities-card.jpg'
 import { cn } from '../../utils/cn'
+
+const REGION_IMAGES = {
+  'upper-extremities': upperExtremitiesImg,
+  'lower-extremities': lowerExtremitiesImg,
+  'mid-body-spine': midBodySpineImg,
+  shoulder: shoulderImg,
+  knee: kneeImg,
+}
 
 const REGION_GRADIENTS = {
   'upper-extremities': 'from-[#173F70] via-[#1E6BA8] to-[#258BC9]',
@@ -89,6 +102,20 @@ function RegionSvg({ region }) {
  * Displays a Trigenics® anatomical vector illustration for a specific body region.
  */
 export function AnatomyIllustration({ region, className }) {
+  const customImage = REGION_IMAGES[region]
+  if (customImage) {
+    return (
+      <div className={cn('relative overflow-hidden bg-[#173F70]', className)}>
+        <img
+          src={customImage}
+          alt=""
+          aria-hidden="true"
+          className="h-full w-full object-cover scale-[1.08]"
+        />
+      </div>
+    )
+  }
+
   const gradient = REGION_GRADIENTS[region] || REGION_GRADIENTS.shoulder
 
   return (

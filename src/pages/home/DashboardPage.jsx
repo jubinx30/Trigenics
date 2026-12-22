@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import {
   ArrowRight,
@@ -6,6 +7,7 @@ import {
   BookOpen,
   ChevronRight,
   Megaphone,
+  Search,
   ShoppingBag,
   Users,
 } from 'lucide-react'
@@ -46,6 +48,7 @@ function getInitials(fullName) {
 export function DashboardPage() {
   const navigate = useNavigate()
   const { user } = useAuth()
+  const [homeSearch, setHomeSearch] = useState('')
 
   const displayName = user?.profile?.fullName || user?.fullName || 'Alex Morgan'
   const firstName = getFirstName(displayName)
@@ -87,63 +90,85 @@ export function DashboardPage() {
     },
   ]
 
+  const handleHomeSearch = (e) => {
+    e.preventDefault()
+    navigate('/learning')
+  }
+
   return (
-    <div className="min-h-full">
-      {/* Top Dashboard Header */}
-      <header className="sticky top-0 z-30 border-b border-[#EDF2F7] bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex items-center justify-between gap-2.5 px-4 py-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-brand text-white shadow-xs">
-              <span className="text-sm font-extrabold">T</span>
-            </div>
-            <div className="min-w-0">
-              <p className="text-[10px] font-extrabold tracking-wider text-primary uppercase">
-                TRIGENICS<sup className="text-[8px]">®</sup>
-              </p>
-              <h1 className="truncate text-[15px] font-bold text-main">
-                Good morning, {firstName}.
-              </h1>
-            </div>
+    <div className="min-h-full bg-app-bg">
+      {/* Top Gradient Backdrop Layer (sticks behind the sliding sheet) */}
+      <header className="sticky top-0 z-10 bg-gradient-brand px-4 pt-4 pb-10 text-white">
+        <div className="flex items-center justify-between gap-3">
+          <button
+            type="button"
+            aria-label="Open profile"
+            onClick={() => navigate('/profile')}
+            className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white/20 text-xs font-bold text-white ring-2 ring-white/40 transition-transform hover:scale-105 cursor-pointer"
+          >
+            {avatarUrl ? (
+              <img
+                src={avatarUrl}
+                alt={displayName}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              initials
+            )}
+          </button>
+
+          <div className="text-center min-w-0">
+            <p className="text-[10px] font-bold tracking-widest text-white/75 uppercase">
+              TRIGENICS<sup className="text-[8px]">®</sup>
+            </p>
+            <p className="truncate text-xs font-semibold text-white">
+              Academy Portal
+            </p>
           </div>
 
-          <div className="flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              aria-label="Notifications"
-              onClick={() => navigate('/community/announcements')}
-              className="relative inline-flex h-9 w-9 items-center justify-center rounded-xl text-main transition-colors hover:bg-surface-muted cursor-pointer"
-            >
-              <Bell className="h-5 w-5" />
-              <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-teal ring-2 ring-white" />
-            </button>
+          <button
+            type="button"
+            aria-label="Notifications"
+            onClick={() => navigate('/community/announcements')}
+            className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25 cursor-pointer"
+          >
+            <Bell className="h-5 w-5" />
+            <span className="absolute top-2.5 right-2.5 h-2 w-2 rounded-full bg-[#FCD34D] ring-2 ring-navy" />
+          </button>
+        </div>
 
-            <button
-              type="button"
-              aria-label="Open profile"
-              onClick={() => navigate('/profile')}
-              className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-gradient-navy text-xs font-bold text-white ring-2 ring-light-blue transition-transform hover:scale-105 cursor-pointer"
-            >
-              {avatarUrl ? (
-                <img
-                  src={avatarUrl}
-                  alt={displayName}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                initials
-              )}
-            </button>
-          </div>
+        <div className="mt-4 space-y-3">
+          <h1 className="text-xl font-extrabold tracking-tight text-white">
+            Good morning, {firstName}.
+          </h1>
+
+          <form onSubmit={handleHomeSearch} className="relative">
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-secondary" />
+            <input
+              id="home-quick-search"
+              name="homeSearch"
+              type="search"
+              value={homeSearch}
+              onChange={(e) => setHomeSearch(e.target.value)}
+              placeholder="Search courses, materials, or store..."
+              className="h-11 w-full rounded-full bg-white pl-10 pr-4 text-sm text-main placeholder:text-secondary shadow-card focus:outline-none focus:ring-2 focus:ring-white/40"
+            />
+          </form>
         </div>
       </header>
 
-      <main className="mx-auto w-full space-y-6 px-4 py-4">
+      {/* Sliding Foreground Sheet Layer */}
+      <motion.main
+        initial={{ y: 18, opacity: 0.92 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.3, ease: 'easeOut' }}
+        className="relative z-20 -mt-5 mx-auto w-full space-y-6 rounded-t-[28px] bg-app-bg px-4 pt-3 pb-4 shadow-[0_-8px_24px_rgba(23,63,112,0.12)]"
+      >
+        {/* Subtle sheet handle */}
+        <div className="mx-auto h-1 w-10 rounded-full bg-[#CBD5E1]" />
+
         {/* Hero Section */}
-        <motion.section
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3 }}
-        >
+        <section>
           <Card
             variant="gradient"
             padding="md"
@@ -183,7 +208,7 @@ export function DashboardPage() {
               </div>
             </div>
           </Card>
-        </motion.section>
+        </section>
 
         {/* My Learning Journey */}
         <section className="space-y-3">
@@ -335,7 +360,7 @@ export function DashboardPage() {
             ))}
           </div>
         </section>
-      </main>
+      </motion.main>
     </div>
   )
 }

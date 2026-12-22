@@ -23,7 +23,7 @@ export function BottomNavigation({ className }) {
     >
       <nav
         aria-label="Primary"
-        className="pointer-events-auto mx-auto grid h-16 max-w-md grid-cols-5 items-center gap-0.5 rounded-full border border-white/50 bg-[#86EFAC]/75 p-1.5 backdrop-blur-xl backdrop-saturate-150 shadow-[0_12px_30px_rgba(16,185,129,0.22),inset_0_1px_0_rgba(255,255,255,0.5)]"
+        className="pointer-events-auto mx-auto grid h-16 max-w-md grid-cols-5 items-center gap-0.5 rounded-full border border-white/25 bg-[#15803D]/82 p-1.5 backdrop-blur-xl backdrop-saturate-150 shadow-[0_12px_32px_rgba(21,128,61,0.36),inset_0_1px_0_rgba(255,255,255,0.28)]"
       >
         {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
           <NavLink
@@ -34,8 +34,8 @@ export function BottomNavigation({ className }) {
               cn(
                 'flex h-full flex-col items-center justify-center gap-0.5 rounded-full px-1 text-[10px] font-medium transition-all duration-200',
                 isActive
-                  ? 'bg-[#16A34A] text-white font-semibold shadow-xs'
-                  : 'text-[#064E3B] hover:bg-white/35',
+                  ? 'bg-[#22C55E]/90 text-white font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.32)]'
+                  : 'text-white/85 hover:text-white hover:bg-white/12',
               )
             }
           >

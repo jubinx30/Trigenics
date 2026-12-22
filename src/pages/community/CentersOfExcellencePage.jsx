@@ -103,7 +103,7 @@ export function CentersOfExcellencePage() {
         </section>
 
         {/* Practitioner Cards Grid */}
-        <section className="grid gap-3">
+        <section className="grid grid-cols-1 gap-3">
           {filteredPractitioners.map((prac) => {
             const isFav = favorites.has(prac.id)
             return (
@@ -112,7 +112,7 @@ export function CentersOfExcellencePage() {
                 hoverable
                 padding="sm"
                 onClick={() => navigate(`/community/practitioners/${prac.id}`)}
-                className="flex items-center gap-3.5"
+                className="flex w-full min-w-0 items-center gap-3 overflow-hidden"
               >
                 <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gradient-navy text-sm font-bold text-white shadow-xs">
                   {prac.initials}

@@ -11,6 +11,7 @@ import {
   Users,
 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
+import worldMapBannerImg from '../../assets/world-map-banner.jpg'
 import { Badge } from '../../components/common/Badge'
 import { Button } from '../../components/common/Button'
 import { Card } from '../../components/common/Card'
@@ -124,23 +125,17 @@ export function CommunityHomePage() {
             className="overflow-hidden"
           >
             <div className="relative h-28 bg-gradient-brand p-4 text-white overflow-hidden">
-              {/* Subtle stylized map grid & pins */}
-              <svg
-                viewBox="0 0 360 110"
-                className="pointer-events-none absolute inset-0 h-full w-full opacity-35"
-                fill="none"
+              {/* Blended world map with practitioner markers */}
+              <img
+                src={worldMapBannerImg}
+                alt=""
                 aria-hidden="true"
-              >
-                <path
-                  d="M0 30H360M0 65H360M70 0V110M160 0V110M260 0V110"
-                  stroke="white"
-                  strokeOpacity="0.25"
-                  strokeDasharray="3 3"
-                />
-                <circle cx="95" cy="44" r="6" fill="#20B9B5" stroke="white" strokeWidth="2" />
-                <circle cx="195" cy="34" r="7" fill="#FCD34D" stroke="white" strokeWidth="2" />
-                <circle cx="285" cy="72" r="6" fill="#20B9B5" stroke="white" strokeWidth="2" />
-              </svg>
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-85"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#102D52]/80 via-[#173F70]/25 to-[#102D52]/30"
+              />
 
               <div className="relative z-10 flex h-full flex-col justify-between">
                 <div className="flex items-center justify-between">

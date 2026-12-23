@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
+import trigenicsSplashLogo from '../../assets/trigenics-splash-logo.png'
 import { useAuth } from '../../hooks/useAuth'
 
 /**
@@ -32,52 +33,26 @@ export function SplashScreen() {
         transition={{ duration: 0.65, ease: 'easeOut' }}
         className="relative flex flex-col items-center text-center"
       >
-        <div className="relative mb-6 flex h-24 w-24 items-center justify-center">
+        <div className="relative mb-5 flex items-center justify-center">
           <motion.div
-            animate={{ scale: [1, 1.18, 1], opacity: [0.45, 0.15, 0.45] }}
+            animate={{ scale: [1, 1.06, 1], opacity: [0.45, 0.15, 0.45] }}
             transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute inset-0 rounded-full border-2 border-white/40"
+            className="absolute -inset-2 rounded-3xl border-2 border-white/40"
           />
-          <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-white/15 shadow-card backdrop-blur-md border border-white/25">
-            <svg
-              viewBox="0 0 48 48"
-              className="h-11 w-11 text-white"
-              fill="none"
-              aria-hidden="true"
-            >
-              <circle
-                cx="24"
-                cy="24"
-                r="19"
-                stroke="currentColor"
-                strokeWidth="2.4"
-                strokeOpacity="0.45"
-              />
-              <path
-                d="M14 17H34M24 17V34"
-                stroke="currentColor"
-                strokeWidth="3.2"
-                strokeLinecap="round"
-              />
-              <circle cx="24" cy="17" r="3" fill="#20B9B5" />
-            </svg>
+          <div className="relative flex items-center justify-center rounded-3xl bg-white/95 px-6 py-4 shadow-card backdrop-blur-md border border-white/80">
+            <img
+              src={trigenicsSplashLogo}
+              alt="Trigenics Myoneural Medicine — Functional Muscle Neurology"
+              className="h-20 w-auto max-w-[260px] object-contain"
+            />
           </div>
         </div>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.5 }}
-          className="text-3xl font-extrabold tracking-wider"
-        >
-          TRIGENICS<sup className="text-sm font-bold">®</sup>
-        </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.35, duration: 0.5 }}
-          className="mt-2 text-xs font-semibold tracking-[0.22em] text-white/80 uppercase"
+          transition={{ delay: 0.25, duration: 0.5 }}
+          className="mt-1 text-xs font-semibold tracking-[0.22em] text-white/85 uppercase"
         >
           Sports Science Academy
         </motion.p>
